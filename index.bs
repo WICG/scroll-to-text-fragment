@@ -733,7 +733,7 @@ A [=TextDirective=] is considered valid if it matches the following production:
   </div>
   </dd>
   <dt><dfn>`PercentEncodedByte`</dfn> `::=`</dt>
-  <dd><code>"%" [a-zA-Z0-9][a-zA-Z0-9]</code></dd>
+  <dd><code>"%" [a-fA-F0-9][a-fA-F0-9]</code></dd>
 </dl>
 
 ## Text Directives ## {#text-directives}
