@@ -2072,8 +2072,8 @@ a [=range=] |searchRange|, a [=/list=] of {{Text}} nodes |nodes|, and booleans
   See [[#word-boundaries]] for details and more examples.
 </div>
 <div class="note">
-  Optionally, this will only return a match if the matched text is at the beginning
-  of the node list.
+  Optionally, this will only return a match if the matched text begins at the
+  initial search offset in the node list.
 </div>
 
   <ol class="algorithm">
@@ -2087,6 +2087,7 @@ a [=range=] |searchRange|, a [=/list=] of {{Text}} nodes |nodes|, and booleans
     1. Let |searchStart| be 0.
     1. If the first item in |nodes| is |searchRange|'s [=range/start node=] then
         set |searchStart| to |searchRange|'s [=range/start offset=].
+    1. Let |initialSearchStart| be |searchStart|.
     1. Let |start| and |end| be [=/boundary points=], initially null.
     1. Let |matchIndex| be null.
     1. While |matchIndex| is null
@@ -2100,7 +2101,7 @@ a [=range=] |searchRange|, a [=/list=] of {{Text}} nodes |nodes|, and booleans
               and other marks.
             </div>
         1. If |matchIndex| is null, return null.
-        1. If |matchMustBeAtBeginning| is true and |matchIndex| is not 0, return null.
+        1. If |matchMustBeAtBeginning| is true and |matchIndex| is not |initialSearchStart|, return null.
         1. Let |endIx| be |matchIndex| + |queryString|'s [=string/length=].
             <div class="note">
                |endIx| is the index of the last character in the match + 1.
