@@ -1932,8 +1932,8 @@ non-whitespace position</dfn> follow the steps:
             and count 5 is equal to the string "&amp;nbsp" then:
             1. Add 5 to |range|'s [=range/start offset=].
         1. Otherwise:
-            1. Let |cp| be the [=code point=] at the |offset| index in |node|'s
-                [=CharacterData/data=].
+            1. Let |cp| be the first [=code point=] of the [=Text/substring data=]
+                of |node| at offset |offset| and count 2.
             1. If |cp| does not have the <a
                 href="http://www.unicode.org/reports/tr44/#White_Space">White_Space</a>
                 property set, return.
