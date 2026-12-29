@@ -1871,7 +1871,7 @@ following steps:
                 |searchRange|'s [=range/end=].
             1. Advance |suffixRange|'s [=range/start=] to the [=next non-whitespace
                 position=].
-            1. Let |suffixMatch| be result of running the [=find a string in range=]
+            1. Let |suffixMatch| be the result of running the [=find a string in range=]
                 steps with |query| |parsedValues|'s [=text directive/suffix=],
                 |searchRange| |suffixRange|, |wordStartBounded| false,
                 |wordEndBounded| true and |matchMustBeAtBeginning| true.
@@ -1898,8 +1898,7 @@ following steps:
             1. Return null
                 <div class="note">
                     This can only happen for range matches due to the
-                    [=iteration/break=] for exact matches in step 9 of the
-                    above loop. If we couldn't find a valid rangeEnd+suffix
+                    [=iteration/break=] for exact matches in the inner loop. If we couldn't find a valid rangeEnd+suffix
                     pair anywhere in the doc then there's no possible way to
                     make a match.
                 </div>
