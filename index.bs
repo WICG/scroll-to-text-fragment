@@ -295,7 +295,7 @@ action. Multiple directives may appear in the fragment directive.
 </div>
 
 <div class="example">
-  <code>https://example.com#:~:text=foo&text=bar&unknownDirective</code>
+  <code>https://example.com#:~:text=foo&amp;text=bar&amp;unknownDirective</code>
   <p>Contains 2 text directives and one unknown directive.</p>
 </div>
 
@@ -447,7 +447,7 @@ In the definition of <a href="https://html.spec.whatwg.org/multipage/browsing-th
 >         a directive, the active entry's directive state is reused. This prevents a fragment
 >         change from clobbering highlights.</div>
 >         1. <span class="diff">Let |directive state| be a new [=/directive state=] with
->             [=directive state/value=] set to |fragment directive|.
+>             [=directive state/value=] set to |fragment directive|.</span>
 >     2. Let historyEntry be a new session history entry, with
 >         * URL url
 >         * document state navigable's active session history entry's document state
@@ -512,7 +512,7 @@ create navigation params by fetching</a>:
 >         1. <strike class="diff">Set |entry|'s URL to currentURL.</strike>
 >         1. <span class="diff">Set |entry|'s URL to |locationURL|.</span>
 >         1. <span class="diff">Set |entry|'s [=she/directive state=]'s [=directive state/value=] to
->             |fragment directive|.
+>             |fragment directive|.</span>
 >         1. If |locationURL| is a URL whose scheme is not a fetch scheme, then return a new non-fetch
 >             scheme navigation params, with initiator origin request's current URL's origin
 >         1. ...
@@ -977,12 +977,12 @@ try to scroll to the fragment</a>:
 >       1. <strike class="diff">If document has no parser, or its parser has stopped parsing, or the user agent
 >           has reason to believe the user is no longer interested in scrolling to the fragment, then
 >           abort these steps.</strike>
->           <li value="1" class="diff">If the user agent has reason to believe the user is no longer interested in scrolling to
+>       1. <span class="diff">If the user agent has reason to believe the user is no longer interested in scrolling to
 >           the fragment, then:</span>
 >           1. <span class="diff">Set [=Document/pending text directives=] to null.</span>
 >           1. <span class="diff">Abort these steps.</span>
 >       1. <span class="diff">If the document has no parser, or its parser has stopped parsing,
->           then:</li>
+>           then:</span>
 >           1. <span class="diff">If [=Document/pending text directives=] is not null, then:</span>
 >               1. <span class="diff">Set [=Document/pending text directives=] to null.</span>
 >               1. <span class="diff"><a spec=HTML>Scroll to the fragment</a> given |document|.</span>
@@ -991,6 +991,8 @@ try to scroll to the fragment</a>:
 >       3. If document's indicated part is still null, then try to scroll to the fragment for
 >           document. <span class="diff">Otherwise, set [=Document/pending text directives=] to
 >           null.</span>
+>
+>   </div>
 
 In the definition of
 <a href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#navigate-fragid">
@@ -1007,6 +1009,8 @@ navigate to a fragment</a>:
 >         null.</li>
 >     11. Let traversable be navigable's traversable navigable.
 >     12. ...
+>
+>   </div>
 
 Scrolling to the indicated part is only one of several things that happens from "scroll to the
 fragment". Rename it and related definitions:
@@ -1237,7 +1241,7 @@ document=]'s [=document/text directive user activation=] value into <var ignore>
 >       <dt><span class="diff">[=request/text directive user activation=]</span></dt>
 >       <dd><span class="diff">|navigable|'s [=navigable/active document=]'s [=document/text directive user activation=]</span></dd>
 >      </dl>
->     </li>
+>
 >   4. <span class="diff">Set |navigable|'s [=navigable/active document=]'s [=document/text directive
 >       user activation=] to false.</span>
 >   5. If documentResource is a POST resource, then:
@@ -1320,7 +1324,7 @@ A <dfn>text directive allowing MIME type</dfn> is a [=MIME type=] whose [=MIME t
 
 Note: As noted in <a
 href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#scrolling-to-a-fragment">scrolling
-to a fragment, fragment processing is defined individually by each MIME type. As such, the
+to a fragment</a>, fragment processing is defined individually by each MIME type. As such, the
 <a spec=HTML>scroll to the fragment</a> steps where text directives are scrolled should only apply
 to text/html media types. However, in practice, web browsers tend to apply HTML fragment processing
 to other types, such as text/plain (e.g. add an element with an id to a text/plain document,
@@ -1439,7 +1443,7 @@ Amend the <a spec=HTML>update document for history step application</a> steps to
 >
 >   1. Let documentIsNew be true if |document|'s latest entry is null; otherwise false.
 >   1. ...
->       <li value="5">If documentsEntryChanged is true, then:
+>       <li value="5">If documentsEntryChanged is true, then:</li>
 >       1. Let oldURL be document's latest entry's URL.
 >       2. ...
 >   6. If documentIsNew is true, then:
@@ -1466,7 +1470,7 @@ scroll| and pass it through when calling <a spec=HTML>update document for histor
 > 14. While completedChangeJobs does not equal totalChangeJobs:
 >     1. ...
 >         <li value="11">Queue a global task on the navigation and traversal task source given
->         navigable's active window to run the steps:
+>         navigable's active window to run the steps:</li>
 >             1. If changingNavigableContinuation's update-only is false, then:
 >                 1. ...
 >                 2. Activate history entry |targetEntry| for navigable.
@@ -1517,9 +1521,11 @@ step:
 >     <li value="10"><span class="diff">Let |allow text directive scroll| be the result of [=check if a text
 >     directive can be scrolled|checking if a text directive can be scrolled=], given
 >     |historyEntry|'s [=she/document=], |historyEntry|'s <a spec=HTML>document state</a>'s
->     [=document state/initiator origin=], and |user involvement|</span>
+>     [=document state/initiator origin=], and |user involvement|</span></li>
 > 11. Apply the push/replace history step targetStep to traversable, <span class="diff">with |allow
 >     text directive scroll|.</span>
+>
+> </div>
 
 Amend the <a spec=HTML>navigate</a> algorithm to pass |user involvement| to the finalize a
 cross-document navigation steps:
@@ -1538,6 +1544,8 @@ cross-document navigation steps:
 >         1. Append session history traversal steps to navigable's traversable to finalize a
 >             cross-document navigation given navigable, historyHandling, historyEntry,
 >             <span class="diff">and |userInvolvement|</span>.
+>
+> </div>
 
 Amend the <a spec=HTML>Navigate to a fragment</a> algorithm to take an |initiator origin| parameter
 and pass the |allow text directive scroll| flag when scrolling to the fragment:
@@ -1553,7 +1561,7 @@ and pass the |allow text directive scroll| flag when scrolling to the fragment:
 >
 > 1. Let navigation be |navigable|'s active window's navigation API.
 > 2. ...
->     <li value="14"> Update document for history step application given navigable's active document, historyEntry, true, scriptHistoryIndex, and scriptHistoryLength.
+>     <li value="14"> Update document for history step application given navigable's active document, historyEntry, true, scriptHistoryIndex, and scriptHistoryLength.</li>
 > 15. Update the navigation API entries for a same-document navigation given navigation, historyEntry, and historyHandling.
 > 16. <span class="diff">Let |allow text directive scroll| be the result of [=check if a text
 >     directive can be scrolled|checking if a text directive can be scrolled=], given
@@ -1609,6 +1617,8 @@ parameter which suppresses scroll restoration:
 >     normal scroll restoration during ongoing navigation is false, then restore scroll position
 >     data given entry.
 >  2. ...
+>
+> </div>
 
 
 Amend the <a spec=HTML>update document for history step application</a> steps
@@ -1626,7 +1636,7 @@ if it's set.
 >   5. If documentsEntryChanged is true, then:
 >       1. Let oldURL be document's latest entry's URL.
 >       2. ...
->           <li value="5"> If documentIsNew is false, then:
+>           <li value="5"> If documentIsNew is false, then:</li>
 >           1. Update the navigation API entries for a same-document navigation given navigation,
 >               entry, and "traverse".
 >           2. Fire an event named popstate...
@@ -1691,7 +1701,7 @@ To find the <dfn>shadow-including parent</dfn> of |node| follow these steps:
 
   At a high level, we take a fragment directive string that looks like this:
   <pre>
-    text=prefix-,foo&unknown&text=bar,baz
+    text=prefix-,foo&amp;unknown&amp;text=bar,baz
   </pre>
 
   We break this up into the individual text directives:
@@ -1963,13 +1973,13 @@ To <dfn>find a string in range</dfn> given a <a spec=infra>string</a> |query|, a
 
   <p>
     Collection breaks when we hit a block node, e.g. searching over this tree:
+  </p>
 
     ```
       <div>
         a<em>b</em>c<div>d</div>e
       </div>
     ```
-  </p>
 
   Will perform a search on "abc", then on "d", then on "e".
 
@@ -2311,7 +2321,9 @@ recommendations for how UAs can handle these cases.
   constraints or reasons for modifying the behavior. e.g. UAs can allow users
   to configure defaults or expose UI options so users can choose whether they
   prefer to include fragment directives in these URLs.
+  </p>
 
+  <p>
   It's also useful to allow UAs to experiment with providing a better
   experience. E.g. perhaps the UA's displayed URL can elide the text fragment if
   the user scrolls it out of view?
