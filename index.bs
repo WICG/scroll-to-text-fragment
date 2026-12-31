@@ -243,7 +243,7 @@ string representation of a URL remains plain ASCII characters.
 
 <div class="example">
   Suppose we want to select the text <code lang="ar">مِصر‎</code> (Egypt, in Arabic),
-  that's preceeded by <code lang="ar">البحرين‎</code> (Bahrain, in Arabic). We would
+  that's preceded by <code lang="ar">البحرين‎</code> (Bahrain, in Arabic). We would
   first percent encode each term:
 
   <code lang="ar">مِصر‎</code> becomes "%D9%85%D8%B5%D8%B1" (Note: UTF-8 character
@@ -624,7 +624,7 @@ state=] to apply the directives associated with a session history entry to a [=/
 >   <strong>Monkeypatching [[DOM#interface-document]]:</strong>
 >
 >   Each document has an associated <dfn for="Document">pending text directives</dfn> which is either
->   null or an <a spec=infra>list</a> of [=text directives=]. It is initially null.
+>   null or a <a spec=infra>list</a> of [=text directives=]. It is initially null.
 
 In the definition of <a spec="HTML">update document for history step application</a>:
 
