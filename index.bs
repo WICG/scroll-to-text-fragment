@@ -748,7 +748,7 @@ is required to be non-null. The other three items may be set to null,
 indicating they weren't provided. The empty string is not a valid value for any
 of these items.
 
-See [[#syntax]] for the what each of these components means and how they're
+See [[#syntax]] for what each of these components means and how they're
 used.
 
 <div algorithm="percent-decode a text directive term">
@@ -765,14 +765,14 @@ used.
 </div>
 
 <div algorithm="parse a text directive">
-  To <dfn>parse a text directive</dfn>, on an <a spec="infra">string</a> |text
+  To <dfn>parse a text directive</dfn>, on a <a spec="infra">string</a> |text
   directive value|, run these steps:
 
   <div class="note">
     <p>
       This algorithm takes a single text directive value string as input (e.g.  "prefix-,foo,bar") and
       attempts to parse the string into the components of the directive (e.g. ("prefix", "foo", "bar",
-      null)). See [[#syntax]] for the what each of these components means and how they're used.
+      null)). See [[#syntax]] for what each of these components means and how they're used.
     </p>
     <p>
       Returns null if the input is invalid. Otherwise, returns a [=text directive=].
@@ -1144,7 +1144,7 @@ to find and set the [=/Document=]'s indicated part.
 
   * Add a boolean <code>text directive user activation</code> to both Document and Request. This
       flag is set on a document when created from a user activated navigation and consumed if a text
-      directive is scrolled. If unconsumed, it can be transfered to an outgoing navigation request.
+      directive is scrolled. If unconsumed, it can be transferred to an outgoing navigation request.
       This implements the user-activation-through-redirects behavior described in the note below.
   * Define a series of checks, performed on a document and the user involvement and initiator origin
       state of a navigation, to determine whether a text directive should be allowed to perform a
@@ -1482,7 +1482,7 @@ scroll| and pass it through when calling <a spec=HTML>update document for histor
 > </div>
 
 Amend the <a spec=HTML>apply the push/replace history step</a> to take and pass |allow text
-directive scrolling| to apply the history step:
+directive scroll| to apply the history step:
 
 > <strong>Monkeypatching [[HTML]]:</strong>
 >
@@ -1501,7 +1501,7 @@ scroll state should take precedence anyway. The text directive may still be used
 part of the document so highlights will be restored.
 
 Amend the <a spec=HTML>finalize a cross-document navigation</a> to take a |user involvement|
-parameter and compute and pass |allow text directive scrolling| to apply the push/replace history
+parameter and compute and pass |allow text directive scroll| to apply the push/replace history
 step:
 
 > <strong>Monkeypatching [[HTML]]:</strong>
